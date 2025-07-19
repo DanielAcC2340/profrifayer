@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\indexController;
 use Illuminate\Support\Facades\Route;
-
+use App\http\Controllers\productoscontroller;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,4 +19,11 @@ use Illuminate\Support\Facades\Route;
 //    return view('indexController');
 //});
 Route::get('/', indexController::class);
+
+Route::controller(productoController::class)->group(function(){
+    Route::get('/productos',"index");
+    Route::get('productos/crear',"create");
+    Route::get('productos/{product}',"show");
+});
+
 
